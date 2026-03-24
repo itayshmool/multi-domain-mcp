@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Broker MCP Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .node { transition: all 0.3s ease; border: 2px solid transparent; }
+        .node:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.2); }
+        .arrow { height: 2px; background: linear-gradient(90deg, #38bdf8, #818cf8); position: relative; }
+        .arrow::after { content: '▶'; position: absolute; right: -5px; top: -8px; color: #818cf8; font-size: 12px; }
+        .dashed-line { border-top: 2px dashed #475569; }
+    </style>
+</head>
+<body class="p-8 flex flex-col items-center min-h-screen">
+
+    <header class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-sky-400 mb-2">Unified Domain MCP</h1>
+        <p class="text-slate-400 text-lg">"The Domain Broker" Architecture</p>
+    </header>
+
+    <main class="max-w-6xl w-full grid grid-cols-3 gap-8 items-center">
+        
+        <!-- Layer 1: The User Interface (LLM) -->
+        <div class="flex flex-col items-center space-y-6">
+            <div class="node bg-slate-800 p-6 rounded-xl w-64 text-center border-slate-700 shadow-xl">
+                <div class="text-3xl mb-2">🤖</div>
+                <h3 class="font-bold text-xl text-white">LLM (Claude/Gemini)</h3>
+                <p class="text-xs text-slate-400 mt-2">Natural Language Intent</p>
+                <div class="mt-4 bg-slate-900 p-2 rounded text-[10px] text-sky-300 font-mono italic">
+                    "Buy myapp.ai and point to Wix"
+                </div>
+            </div>
+        </div>
+
+        <!-- Layer 2: The MCP Server Core -->
+        <div class="flex flex-col items-center space-y-6">
+            <div class="w-full flex items-center justify-center">
+                <div class="arrow w-full"></div>
+            </div>
+            
+            <div class="node bg-sky-900 p-8 rounded-2xl w-80 text-center border-sky-500 shadow-2xl relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                    MCP Server
+                </div>
+                <h3 class="font-black text-2xl text-sky-100">Domain Broker</h3>
+                
+                <div class="mt-6 space-y-2 text-left text-sm">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sky-400">✔</span>
+                        <span>Unified Toolset API</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sky-400">✔</span>
+                        <span>Auto-Registrant Profile</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sky-400">✔</span>
+                        <span>Provider Discovery</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sky-400">✔</span>
+                        <span>Pre-flight Checks</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-sky-800 grid grid-cols-2 gap-2 text-[10px] text-slate-300">
+                    <div class="bg-slate-900 p-1 rounded">dotenv (.env)</div>
+                    <div class="bg-slate-900 p-1 rounded">Axios / XML2JS</div>
+                </div>
+            </div>
+
+            <div class="w-full flex items-center justify-center">
+                <div class="arrow w-full rotate-180"></div>
+            </div>
+        </div>
+
+        <!-- Layer 3: External Providers -->
+        <div class="space-y-4">
+            <!-- GoDaddy -->
+            <div class="node bg-emerald-900/30 p-4 rounded-lg border-emerald-500/50 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-emerald-400">GoDaddy</h4>
+                    <p class="text-[10px] text-slate-400">REST API • Billing: Card</p>
+                </div>
+                <div class="text-xs font-mono text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded">Active</div>
+            </div>
+
+            <!-- Namecheap -->
+            <div class="node bg-orange-900/30 p-4 rounded-lg border-orange-500/50 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-orange-400">Namecheap</h4>
+                    <p class="text-[10px] text-slate-400">XML API • Billing: Balance</p>
+                </div>
+                <div class="text-xs font-mono text-orange-500 bg-orange-500/10 px-2 py-1 rounded">Active</div>
+            </div>
+
+            <!-- Dynadot -->
+            <div class="node bg-blue-900/30 p-4 rounded-lg border-blue-500/50 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-blue-400">Dynadot</h4>
+                    <p class="text-[10px] text-slate-400">XML API • Billing: Balance</p>
+                </div>
+                <div class="text-xs font-mono text-blue-500 bg-blue-500/10 px-2 py-1 rounded">Active</div>
+            </div>
+
+            <!-- Wix -->
+            <div class="node bg-purple-900/30 p-4 rounded-lg border-purple-500/50 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-purple-400">Wix.com</h4>
+                    <p class="text-[10px] text-slate-400">Connect API • Target Hosting</p>
+                </div>
+                <div class="text-xs font-mono text-purple-500 bg-purple-500/10 px-2 py-1 rounded">Active</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Flow Description -->
+    <div class="mt-16 max-w-4xl bg-slate-800/50 p-8 rounded-2xl border border-slate-700 shadow-lg">
+        <h3 class="text-xl font-bold mb-4 text-sky-400">How the "Agentic" Flow Works:</h3>
+        <ol class="space-y-4 text-slate-300">
+            <li class="flex items-start space-x-3">
+                <span class="bg-sky-500 text-slate-900 font-bold rounded-full h-6 w-6 flex items-center justify-center shrink-0">1</span>
+                <span><strong>Search:</strong> The LLM calls <code>domains_search</code>. The MCP server queries GoDaddy, Namecheap, and Dynadot in parallel, returning a unified price comparison.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+                <span class="bg-sky-500 text-slate-900 font-bold rounded-full h-6 w-6 flex items-center justify-center shrink-0">2</span>
+                <span><strong>Pre-flight:</strong> Before purchase, the MCP checks the <code>account_status</code>. It ensures you have enough balance on Dynadot or a valid card on GoDaddy.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+                <span class="bg-sky-500 text-slate-900 font-bold rounded-full h-6 w-6 flex items-center justify-center shrink-0">3</span>
+                <span><strong>One-Click Buy:</strong> The LLM calls <code>domains_purchase</code>. The MCP pulls your <strong>Registrant Profile</strong> from the environment and executes the complex registration JSON/XML.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+                <span class="bg-sky-500 text-slate-900 font-bold rounded-full h-6 w-6 flex items-center justify-center shrink-0">4</span>
+                <span><strong>Wix Connection:</strong> The LLM calls <code>wix_connect_domain</code>. The MCP identifies the registrar, updates the DNS A/CNAME records to point to Wix, and registers the domain in your Wix Dashboard.</span>
+            </li>
+        </ol>
+    </div>
+
+    <footer class="mt-12 text-slate-500 text-sm italic">
+        Unified Domain MCP Framework • itayshmool/multi-domain-mcp
+    </footer>
+
+</body>
+</html>
